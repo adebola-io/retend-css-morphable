@@ -1,0 +1,211 @@
+.stage {
+  display: grid;
+  place-items: center;
+  place-content: center;
+  gap: 80px;
+  height: 100dvh;
+  width: 100dvw;
+
+  --fast: 300ms;
+  --slow: 800ms;
+  --slower: 900ms;
+  --much-slower: 990ms;
+}
+
+.button {
+  background-color: black;
+  border: none;
+  color: white;
+  border-radius: 30px;
+  padding: 15px 35px;
+  transition-duration: 250ms;
+}
+
+.button:hover {
+  scale: 0.95;
+  opacity: 0.9;
+}
+
+.container {
+  --morphable-size: 120px;
+  display: grid;
+  place-content: center;
+  grid: 1fr / 1fr;
+  height: var(--morphable-size);
+  width: var(--morphable-size);
+}
+
+.stroke {
+  height: 85%;
+  grid-area: 1 / 1;
+  place-self: center;
+  width: calc(var(--morphable-size) / 11);
+  border-radius: calc(var(--morphable-size) / 2);
+  background-color: black;
+  transition-duration: var(--much-slower);
+  transition-property: translate, rotate, opacity, scale, background-color;
+  transition-timing-function: cubic-bezier(0.85, 0.14, 0.14, 1);
+  isolation: isolate;
+}
+
+.strokeOne {
+  background-color: rgb(207, 112, 216);
+}
+
+.strokeTwo {
+  background-color: rgb(233, 186, 125);
+}
+
+.strokeThree {
+  background-color: orange;
+}
+
+.strokeFour {
+  background-color: red;
+}
+
+/* Add */
+
+.container[data-state='add'] .stroke {
+  background-color: black;
+}
+
+.container[data-state='add'] .strokeTwo {
+  rotate: 90deg;
+}
+
+.container[data-state='add'] .strokeOne {
+  rotate: 270deg;
+}
+
+/* Asterisk */
+
+.container[data-state='asterisk'] .strokeFour {
+  rotate: 90deg;
+}
+
+.container[data-state='asterisk'] .strokeThree {
+  rotate: 45deg;
+}
+
+.container[data-state='asterisk'] .strokeTwo {
+  rotate: 180deg;
+}
+
+.container[data-state='asterisk'] .strokeOne {
+  rotate: 315deg;
+}
+
+/* X */
+
+.container[data-state='x'] .strokeFour {
+  rotate: 135deg;
+}
+
+.container[data-state='x'] .strokeThree {
+  rotate: 135deg;
+}
+
+.container[data-state='x'] .strokeTwo {
+  rotate: 225deg;
+}
+
+.container[data-state='x'] .strokeOne {
+  rotate: 405deg;
+}
+
+/* Arrow */
+
+.container[data-state='arrow'] .strokeFour {
+  scale: 1 0.5;
+  translate: 330% 15%;
+  rotate: 225deg;
+  transition-delay: var(--fast);
+}
+
+.container[data-state='arrow'] .strokeThree {
+  rotate: 90deg;
+  isolation: auto;
+  z-index: -1;
+}
+
+.container[data-state='arrow'] .strokeTwo {
+  scale: 1 0.5;
+  translate: 330% -15%;
+  rotate: 135deg;
+  transition-delay: calc(var(--fast) * 1.2);
+}
+
+.container[data-state='arrow'] .strokeOne {
+  rotate: 450deg;
+}
+
+/* Hash */
+.container[data-state='hash'] .stroke {
+  transition-timing-function: cubic-bezier(0.85, 0.14, 0.14, 1);
+}
+
+.container[data-state='hash'] .strokeFour {
+  rotate: 375deg;
+  translate: 220% 0;
+}
+
+.container[data-state='hash'] .strokeThree {
+  rotate: 195deg;
+  translate: -220% 0;
+}
+
+.container[data-state='hash'] .strokeTwo {
+  rotate: 270deg;
+  translate: 0 20%;
+}
+
+.container[data-state='hash'] .strokeOne {
+  rotate: 630deg;
+  translate: 0 -20%;
+}
+
+/* lightning */
+
+.container[data-state='lightning'] .stroke {
+  transition-timing-function: cubic-bezier(0.85, 0.14, 0.14, 1);
+}
+
+.container[data-state='lightning'] .strokeFour {
+  rotate: 515deg;
+  translate: -293% 24%;
+}
+
+.container[data-state='lightning'] .strokeThree {
+  rotate: 335deg;
+  translate: 146% -29%;
+}
+
+.container[data-state='lightning'] .strokeTwo {
+  rotate: 270deg;
+  translate: -100% -17%;
+  scale: 1 0.75;
+}
+
+.container[data-state='lightning'] .strokeOne {
+  rotate: 810deg;
+  translate: 25% 12%;
+  scale: 1 0.75;
+}
+
+/* add end */
+.container[data-state='add-end'] .strokeFour {
+  rotate: 630deg;
+}
+
+.container[data-state='add-end'] .strokeThree {
+  rotate: 450deg;
+}
+
+.container[data-state='add-end'] .strokeTwo {
+  rotate: 360deg;
+}
+
+.container[data-state='add-end'] .strokeOne {
+  rotate: 810deg;
+}
